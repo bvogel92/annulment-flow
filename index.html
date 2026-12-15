@@ -30,7 +30,7 @@ button:hover{border-color:var(--mute)}button:focus-visible{outline:3px solid var
 button.tg{display:inline-flex;align-items:center;gap:6px}
 #vp{flex:1;position:relative;overflow:hidden;touch-action:none;cursor:grab;background-color:var(--bg);background-image:radial-gradient(var(--dot) 1.3px,transparent 1.4px);background-size:24px 24px}
 #vp.pan{cursor:grabbing}
-#board{position:absolute;left:0;top:0;transform-origin:0 0;width:3500px;height:2000px}
+#board{position:absolute;left:0;top:0;transform-origin:0 0;width:3500px;height:2060px}
 svg#wires{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 .fr{position:absolute;border-radius:22px;border:2px dashed light-dark(#0002,#fff2)}
 .fr h2{font:700 30px/1.1 Kalam,cursive;margin:22px 28px 0}
@@ -59,6 +59,8 @@ a.ref{color:var(--start);font-weight:800;text-decoration:underline;text-underlin
 #drawer>p{margin:0 0 12px;color:var(--mute);font-size:13px}
 #drawer ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 #drawer li span{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.n .jump{display:inline-flex;align-items:center;margin-top:10px;min-height:32px;padding:0 14px;border:0;border-radius:999px;background:var(--start);color:var(--bg);font:800 13px Figtree,sans-serif;cursor:pointer}
+.n .jump:hover{filter:brightness(1.15)}
 .lbl{position:absolute;transform:translate(-50%,-50%);font:700 12.5px/1 Figtree,sans-serif;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);padding:5px 8px;border-radius:999px;white-space:nowrap;pointer-events:none}
 .hint{position:absolute;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--tb);border:1px solid var(--dot);border-radius:8px;padding:6px 10px;font-size:13px;color:var(--mute);pointer-events:none;max-width:calc(100% - 32px)}
 @media(max-width:600px){h1{font-size:17px}header p{display:none}button{padding:0 9px}}
@@ -82,10 +84,10 @@ a.ref{color:var(--start);font-weight:800;text-decoration:underline;text-underlin
 <script>
 {
 const FR=[
- {x:40,y:40,w:1060,h:1420,c:'--fa',n:'A',t:'Which marriage process?',s:'Begin here. Apply the questions separately to each prior marriage.'},
- {x:1140,y:40,w:1100,h:1420,c:'--fb',n:'B',t:'Neither party was Catholic',s:'Read across the matching row. If an Orthodox party is involved, begin with the first row.'},
- {x:2280,y:40,w:1180,h:1420,c:'--fc',n:'C',t:'Pauline privilege or favor of the faith?',s:'Compare the conditions below. These are referral pathways, not findings of freedom to marry.'},
- {x:40,y:1500,w:3420,h:470,c:'--fr',n:'R',t:'Review notes & sources',s:'Substantive clarifications made while improving the diagrams. For the priest or tribunal.'}
+ {x:40,y:40,w:1060,h:1480,c:'--fa',n:'A',t:'Which marriage process?',s:'Begin here. Apply the questions separately to each prior marriage.'},
+ {x:1140,y:40,w:1100,h:1480,c:'--fb',n:'B',t:'Neither party was Catholic',s:'Read across the matching row. If an Orthodox party is involved, begin with the first row.'},
+ {x:2280,y:40,w:1180,h:1480,c:'--fc',n:'C',t:'Pauline privilege or favor of the faith?',s:'Compare the conditions below. These are referral pathways, not findings of freedom to marry.'},
+ {x:40,y:1560,w:3420,h:470,c:'--fr',n:'R',t:'Review notes & sources',s:'Substantive clarifications made while improving the diagrams. For the priest or tribunal.'}
 ];
 const N=[
  {id:'a0',x:80,y:170,w:330,k:'start',g:'Start here',t:'Has either person been married before?',b:'Record every marriage and how it ended.'},
@@ -112,8 +114,8 @@ const N=[
  {id:'bG2',x:1530,y:1270,w:320,k:'note',g:'Formal nullity process',b:'An inquiry into whether a valid marriage arose when consent was exchanged.',r:'-.5deg'},
  {id:'bG3',x:1880,y:1270,w:320,k:'note',g:'If the facts are unclear',b:'Gather documents and ask the tribunal to identify the next step.',r:'.4deg'},
 
- {id:'c0',x:2320,y:170,w:400,k:'start',g:'Begin with baptismal status at the wedding',t:'Was at least one party unbaptized when they married?'},
- {id:'c0n',x:2860,y:170,w:320,k:'warn',g:'No / uncertain',t:'Ask the tribunal about other routes.'},
+ {id:'c0',x:2680,y:170,w:360,k:'start',g:'Begin with baptismal status at the wedding',t:'Was at least one party unbaptized when they married?'},
+ {id:'c0n',x:3160,y:170,w:260,k:'warn',g:'No / uncertain',t:'Ask the tribunal about other routes.'},
  {id:'cA',x:2320,y:420,w:500,k:'path',g:'Path A · both were unbaptized',t:'Pauline privilege',b:'<ol><li><b>Both unbaptized at the wedding.</b> Establish the baptismal history of both spouses.</li><li><b>The petitioner receives baptism.</b> The other spouse remains unbaptized.</li><li><b>The unbaptized spouse departs.</b> Peaceful married life is refused; assess the canonical conditions of departure.</li><li><b>Interrogations are addressed.</b> Complete them or obtain a lawful dispensation.</li></ol>'},
  {id:'cB',x:2880,y:420,w:540,k:'path',g:'Path B · at least one was unbaptized',t:'Favor of the faith',b:'Often called “Petrine privilege” in pastoral guides.<ol><li><b>Baptism and consummation.</b> No consummation after both spouses became baptized.</li><li><b>Irretrievable breakdown.</b> No resumption of married life is possible.</li><li><b>Responsibility.</b> Petitioner not solely or chiefly at fault; intended spouse did not provoke the separation.</li><li><b>Proof of non-baptism.</b> Verify through witnesses and records.</li></ol>'},
  {id:'cAo',x:2320,y:900,w:500,k:'out',g:'Outcome',t:'Possible Pauline privilege',b:'Refer to the competent ordinary. When applicable, the bond dissolves upon the new marriage.'},
@@ -122,21 +124,21 @@ const N=[
  {id:'cI',x:2880,y:1120,w:540,k:'note',g:'Bring the intended marriage into the review',b:'Confirm the intended spouse, required faith commitments, and obligations toward the former spouse and children.',r:'-.7deg'},
  {id:'cK',x:2320,y:1320,w:1100,k:'key',b:'Petitioner = person seeking the process; respondent = former spouse. Based on Pauline_Petrine_Neither.pdf; clarified against CIC 1143–1147 and the 2001 favor-of-faith norms.'},
 
- {id:'r0',x:80,y:1640,w:440,k:'note',g:'About these guides',b:'The three guides are a revised screening aid, not a verbatim transcription. The original PDFs remain the source documents. Confirm local terminology and procedure before parish distribution.',r:'-.6deg'},
- {id:'r1',x:560,y:1640,w:440,k:'note',g:'01 · Priest + church building',b:'Replaced with canonical form, dispensation, and later validation. The venue alone does not settle form. Eastern cases are referred for their own assessment. [1]',r:'.5deg'},
- {id:'r2',x:1040,y:1640,w:440,k:'note',g:'02 · Formal departure from the Church',b:'Marked as a historical question. Omnium in mentem removed the formal-act exception; older marriages still require review under the applicable law. [2]',r:'-.4deg'},
- {id:'r3',x:1520,y:1640,w:440,k:'note',g:'03 · Ambiguous “Conversion?” branches',b:'Made explicit: Pauline review requires baptism of a party to a marriage originally contracted by two unbaptized persons. Interrogations and departure also matter. [1]',r:'.7deg'},
- {id:'r4',x:2000,y:1640,w:440,k:'note',g:'04 · “Cause of divorce” / no cooperation',b:'Referred for a nuanced assessment of responsibility and evidence. The 2001 norms distinguish degree of culpability and provide for an absent or uncooperative party. [3]',r:'-.5deg'},
- {id:'r5',x:2480,y:1640,w:440,k:'note',g:'05 · “No dissolution possible”',b:'Recast as a referral. Missing evidence does not itself settle every possible route. The timing of Pauline dissolution is distinguished from a papal grant. [1, 3]',r:'.4deg'},
- {id:'r6',x:2960,y:1640,w:440,k:'q',g:'Primary references',b:'[1] <a class="ref" href="https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html" target="_blank" rel="noopener">Code of Canon Law</a>: cann. 1085–1086; 1108–1127; 1141–1147.<br>[2] Benedict XVI, <a class="ref" href="https://www.vatican.va/content/benedict-xvi/en/apost_letters/documents/hf_ben-xvi_apl_20091026_codex-iuris-canonici.html" target="_blank" rel="noopener"><i>Omnium in mentem</i></a> (2009), arts. 3–5.<br>[3] <a class="ref" href="https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20010430_favor-fidei_en.html" target="_blank" rel="noopener">Norms for dissolution in favor of the faith</a> (2001), arts. 1–5, 12, 15–16.<br><br>Originals: Marriage Case – FlowChart (Newton 2009); Pauline_Petrine_Neither.pdf. Redesign and source review: 15 November 2026.'}
+ {id:'r0',x:80,y:1700,w:440,k:'note',g:'About these guides',b:'The three guides are a revised screening aid, not a verbatim transcription. The original PDFs remain the source documents. Confirm local terminology and procedure before parish distribution.',r:'-.6deg'},
+ {id:'r1',x:560,y:1700,w:440,k:'note',g:'01 · Priest + church building',b:'Replaced with canonical form, dispensation, and later validation. The venue alone does not settle form. Eastern cases are referred for their own assessment. [1]',r:'.5deg'},
+ {id:'r2',x:1040,y:1700,w:440,k:'note',g:'02 · Formal departure from the Church',b:'Marked as a historical question. Omnium in mentem removed the formal-act exception; older marriages still require review under the applicable law. [2]',r:'-.4deg'},
+ {id:'r3',x:1520,y:1700,w:440,k:'note',g:'03 · Ambiguous “Conversion?” branches',b:'Made explicit: Pauline review requires baptism of a party to a marriage originally contracted by two unbaptized persons. Interrogations and departure also matter. [1]',r:'.7deg'},
+ {id:'r4',x:2000,y:1700,w:440,k:'note',g:'04 · “Cause of divorce” / no cooperation',b:'Referred for a nuanced assessment of responsibility and evidence. The 2001 norms distinguish degree of culpability and provide for an absent or uncooperative party. [3]',r:'-.5deg'},
+ {id:'r5',x:2480,y:1700,w:440,k:'note',g:'05 · “No dissolution possible”',b:'Recast as a referral. Missing evidence does not itself settle every possible route. The timing of Pauline dissolution is distinguished from a papal grant. [1, 3]',r:'.4deg'},
+ {id:'r6',x:2960,y:1700,w:440,k:'q',g:'Primary references',b:'[1] <a class="ref" href="https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html" target="_blank" rel="noopener">Code of Canon Law</a>: cann. 1085–1086; 1108–1127; 1141–1147.<br>[2] Benedict XVI, <a class="ref" href="https://www.vatican.va/content/benedict-xvi/en/apost_letters/documents/hf_ben-xvi_apl_20091026_codex-iuris-canonici.html" target="_blank" rel="noopener"><i>Omnium in mentem</i></a> (2009), arts. 3–5.<br>[3] <a class="ref" href="https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20010430_favor-fidei_en.html" target="_blank" rel="noopener">Norms for dissolution in favor of the faith</a> (2001), arts. 1–5, 12, 15–16.<br><br>Originals: Marriage Case – FlowChart (Newton 2009); Pauline_Petrine_Neither.pdf. Redesign and source review: 15 November 2026.'}
 ];
 const E=[
- ['a0','a0n','No'],['a0','a1','Yes'],['a1','a2','Yes'],['a1','b0','No → sheet B'],['a2','a2n','No / uncertain'],['a2','a3','Yes'],
- ['a3','a3a',''],['a3','a3b',''],
- ['b0','b0y','Yes / uncertain'],['b0','b1','No → choose your row'],['b1','b1r',''],['b2','b2r',''],['b3','b3r',''],['b4','b4r',''],
- ['b4r','cA','if baptized'],
- ['c0','c0n','No / uncertain'],['c0','cA','Yes'],['c0','cB','Yes'],['cA','cAo','conditions met'],['cB','cBo','conditions met']
+ ['a0','a0n','No'],['a0','a1','Yes'],['a1','a2','Yes'],['a2','a2n','No / uncertain'],['a2','a3','Yes'],
+ ['a3','a3a','','v'],['a3','a3b','','v'],
+ ['b0','b0y','Yes / uncertain'],['b0',['b1','b2','b3','b4'],'No: choose the matching row'],['b1','b1r',''],['b2','b2r',''],['b3','b3r',''],['b4','b4r',''],
+ ['c0','c0n','No / uncertain'],['c0','cA','Yes: both unbaptized','v'],['c0','cB','Yes: at least one unbaptized','v'],['cA','cAo','all conditions met','v'],['cB','cBo','all conditions met','v']
 ];
+const JUMP={a1:['B','No → go to sheet B'],a3b:['C','Go to sheet C'],b3r:['C','Go to sheet C'],b4r:['C','Go to sheet C']};
 
 const D=id=>'https://drive.google.com/file/d/'+id+'/view';
 const FORMS={
@@ -174,8 +176,8 @@ const IP={
  R:'<path d="M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0 0 4h14"/><path d="M8 7h8M8 11h6"/>'
 };
 const ic=(k,s)=>`<svg class="ic" width="${s||16}" height="${s||16}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IP[k]||''}</svg>`;
-const KEY='annul-wb-v2';
-try{localStorage.removeItem('annul-wb-v1')}catch(e){}
+const KEY='annul-wb-v3';
+try{localStorage.removeItem('annul-wb-v1');localStorage.removeItem('annul-wb-v2')}catch(e){}
 let S={pos:{}};
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v)S=Object.assign(S,v)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -183,7 +185,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const vp=document.getElementById('vp'),board=document.getElementById('board'),svg=document.getElementById('wires');
 let tx=0,ty=0,sc=.5;
 const clamp=(v,view,size)=>{const M=Math.min(220,view*.3),c=(view-size)/2;return Math.min(Math.max(v,Math.min(view-size-M,c)),Math.max(M,c))};
-const apply=()=>{tx=clamp(tx,vp.clientWidth,3500*sc);ty=clamp(ty,vp.clientHeight,2000*sc);board.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`};
+const apply=()=>{tx=clamp(tx,vp.clientWidth,3500*sc);ty=clamp(ty,vp.clientHeight,2060*sc);board.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`};
 
 board.insertAdjacentHTML('afterbegin',FR.map(f=>`<div class="fr" style="left:${f.x}px;top:${f.y}px;width:${f.w}px;height:${f.h}px;background:var(${f.c})"><h2><span>${f.n}</span>${f.t}<i class="fi">${ic(f.n,30)}</i></h2><p>${f.s}</p></div>`).join(''));
 
@@ -194,20 +196,40 @@ function mk(n){
   const p=S.pos[n.id]||n;
   d.style.left=p.x+'px';d.style.top=p.y+'px';d.style.width=n.w+'px';
   if(n.r)d.style.setProperty('--r',n.r);
-  d.innerHTML=(n.g?`<div class="tag">${ic(n.k)}<span class="tx">${n.g}</span></div>`:'')+(n.t?`<div class="t">${n.t}</div>`:'')+(n.b!=null?`<div class="b">${n.id==='r6'?n.b:refs(n.b)}</div>`:'')+(LINKS[n.id]?`<div class="fl">${LINKS[n.id].map(k=>`<a href="${FORMS[k].u}" target="_blank" rel="noopener">${ic('doc',15)}${FORMS[k].t}</a>`).join('')}</div>`:'');
+  d.innerHTML=(n.g?`<div class="tag">${ic(n.k)}<span class="tx">${n.g}</span></div>`:'')+(n.t?`<div class="t">${n.t}</div>`:'')+(n.b!=null?`<div class="b">${n.id==='r6'?n.b:refs(n.b)}</div>`:'')+(LINKS[n.id]?`<div class="fl">${LINKS[n.id].map(k=>`<a href="${FORMS[k].u}" target="_blank" rel="noopener">${ic('doc',15)}${FORMS[k].t}</a>`).join('')}</div>`:'')+(JUMP[n.id]?`<button class="jump" data-f="${JUMP[n.id][0]}">${JUMP[n.id][1]}</button>`:'');
   board.appendChild(d);els[n.id]=d;return d;
 }
 N.forEach(n=>mk(n));
+const byId=id=>N.find(n=>n.id===id);
+function layoutB(){
+  let y=400;
+  for(const pr of [['b1','b1r'],['b2','b2r'],['b3','b3r'],['b4','b4r']]){
+    const h=Math.max(...pr.map(i=>els[i].offsetHeight));
+    for(const i of pr){byId(i).y=y;if(!S.pos[i])els[i].style.top=y+'px'}
+    y+=h+44;
+  }
+  for(const i of ['bG1','bG2','bG3']){byId(i).y=y;if(!S.pos[i])els[i].style.top=y+'px'}
+}
+layoutB();
 
 const lbls={};
 function draw(){
   let h='';
-  for(const [a,b,l] of E){
+  for(const [a,b,l,m] of E){
+    if(Array.isArray(b)){
+      const A=els[a],rows=b.map(i=>els[i]).filter(Boolean);if(!A||!rows.length)continue;
+      const x0=A.offsetLeft+A.offsetWidth/2,y0=A.offsetTop+A.offsetHeight,r0=rows[0],busY=(y0+r0.offsetTop)/2,sx=Math.min(...rows.map(r=>r.offsetLeft))-24;
+      const ys=rows.map(r=>r.offsetTop+r.offsetHeight/2);
+      h+=`<path d="M${x0},${y0} V${busY} H${sx} V${Math.max(...ys)}" fill="none" stroke="var(--line)" stroke-width="2.5" stroke-linejoin="round"/>`;
+      rows.forEach((r,i)=>{h+=`<path d="M${sx},${ys[i]} H${r.offsetLeft}" fill="none" stroke="var(--line)" stroke-width="2.5" marker-end="url(#ar)"/>`});
+      if(l){const id=a+'-bus';let L=lbls[id];if(!L){L=document.createElement('div');L.className='lbl';L.textContent=l;board.appendChild(L);lbls[id]=L}L.style.left=(x0+sx)/2+'px';L.style.top=busY+'px'}
+      continue;
+    }
     const A=els[a],B=els[b];if(!A||!B)continue;
     const ax=A.offsetLeft,ay=A.offsetTop,aw=A.offsetWidth,ah=A.offsetHeight,bx=B.offsetLeft,by=B.offsetTop,bw=B.offsetWidth,bh=B.offsetHeight;
     const dx=(bx+bw/2)-(ax+aw/2),dy=(by+bh/2)-(ay+ah/2);
     let p1,p2,n1,n2;
-    const vert=Math.abs(dy)>Math.abs(dx)*.55 && (dy>0?by>ay+ah-10:ay>by+bh-10);
+    const vert=m==='v'||Math.abs(dy)>Math.abs(dx)*.55 && (dy>0?by>ay+ah-10:ay>by+bh-10);
     if(vert){const dn=dy>0?1:-1;p1=[ax+aw/2,dy>0?ay+ah:ay];p2=[bx+bw/2,dy>0?by:by+bh];n1=[0,dn];n2=[0,-dn]}
     else{const dn=dx>0?1:-1;p1=[dx>0?ax+aw:ax,ay+ah/2];p2=[dx>0?bx:bx+bw,by+bh/2];n1=[dn,0];n2=[-dn,0]}
     const k=Math.max(50,Math.hypot(p2[0]-p1[0],p2[1]-p1[1])*.4);
@@ -224,7 +246,7 @@ function draw(){
 }
 
 function fit(){
-  const r=vp.getBoundingClientRect(),W=3500,H=2000;
+  const r=vp.getBoundingClientRect(),W=3500,H=2060;
   sc=Math.min(r.width/W,r.height/H)*.96;tx=(r.width-W*sc)/2;ty=(r.height-H*sc)/2;apply();
 }
 function zoomAt(f,cx,cy){
@@ -236,7 +258,7 @@ function zoomAt(f,cx,cy){
 const pts=new Map();let drag=null,pan=null,pinch=null,sel=null;
 const local=e=>{const r=vp.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 vp.addEventListener('pointerdown',e=>{
-  if(e.target.closest('a')||e.target.closest('#drawer'))return;
+  if(e.target.closest('a')||e.target.closest('.jump')||e.target.closest('#drawer'))return;
   pts.set(e.pointerId,local(e));
   if(pts.size===2){drag=null;pan=null;const [p,q]=[...pts.values()];pinch={d:Math.hypot(p[0]-q[0],p[1]-q[1])};return}
   const n=e.target.closest('.n');
@@ -272,6 +294,15 @@ document.getElementById('reset').onclick=()=>{
 document.getElementById('zi').onclick=()=>{const r=vp.getBoundingClientRect();zoomAt(1.25,r.width/2,r.height/2)};
 document.getElementById('zo').onclick=()=>{const r=vp.getBoundingClientRect();zoomAt(.8,r.width/2,r.height/2)};
 document.getElementById('fit').onclick=fit;
+function goFrame(L){
+  const f=FR.find(x=>x.n===L);if(!f)return;
+  const vw=vp.clientWidth,vh=vp.clientHeight,s2=Math.min(1,Math.min(vw/f.w,vh/f.h)*.94);
+  const tx2=(vw-f.w*s2)/2-f.x*s2,ty2=(vh-f.h*s2)/2-f.y*s2,s0=sc,x0=tx,y0=ty,t0=performance.now();
+  const D=matchMedia('(prefers-reduced-motion: reduce)').matches?0:450;
+  const step=now=>{const k=D?1:Math.min(1,(now-t0)/D),q=1-(1-k)**3;sc=s0+(s2-s0)*q;tx=x0+(tx2-x0)*q;ty=y0+(ty2-y0)*q;apply();if(k<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}
+board.addEventListener('click',e=>{const j=e.target.closest('.jump');if(j)goFrame(j.dataset.f)});
 const root=document.documentElement,tb=document.getElementById('theme'),mq=matchMedia('(prefers-color-scheme: dark)');
 try{const t=localStorage.getItem('annul-theme');if(t==='light'||t==='dark')root.dataset.theme=t}catch(e){}
 const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':mq.matches;
@@ -283,7 +314,7 @@ document.getElementById('forms').onclick=function(){const d=document.getElementB
 setTimeout(()=>{const h=document.getElementById('hint');if(h)h.hidden=true},9000);
 
 const go=()=>{fit();draw()};
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{layoutB();draw()});
 go();
 
 window.addEventListener('resize',fit);
