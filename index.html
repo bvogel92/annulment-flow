@@ -79,7 +79,7 @@ a.ref{color:var(--start);font-weight:800;text-decoration:underline;text-underlin
     <button id="reset">Reset board</button>
   </div>
 </header>
-<div id="vp"><div id="board"><svg id="wires"></svg></div><aside id="drawer" hidden><h3>Annulment forms</h3><p>Opens in Google Drive. Each form is also linked on the step where it applies.</p><ul id="flist"></ul></aside><div class="hint" id="hint">Drag the board to pan · scroll or pinch to zoom · drag cards to move · double-click a card to edit</div></div>
+<div id="vp"><div id="board"><svg id="wires"></svg></div><aside id="drawer" hidden><h3>Annulment forms</h3><p>Opens in Google Drive. Each form is also linked on the step where it applies.</p><ul id="flist"></ul></aside><div class="hint" id="hint">Drag or scroll to pan · pinch or Ctrl+scroll to zoom · drag cards to move · double-click a card to edit</div></div>
 
 <script>
 {
@@ -262,8 +262,8 @@ const up=e=>{
 };
 vp.addEventListener('pointerup',up);vp.addEventListener('pointercancel',up);
 vp.addEventListener('wheel',e=>{e.preventDefault();const [x,y]=local(e);
-  if(e.ctrlKey||Math.abs(e.deltaY)>=Math.abs(e.deltaX)&&!e.shiftKey&&e.deltaMode===0&&Math.abs(e.deltaY)>40||e.deltaMode)zoomAt(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015)),x,y);
-  else{tx-=e.deltaX;ty-=e.deltaY;apply()}
+  if(e.ctrlKey||e.metaKey)zoomAt(Math.exp(-e.deltaY*.01),x,y);
+  else{const m=e.deltaMode===1?16:e.deltaMode===2?vp.clientHeight:1;tx-=e.deltaX*m;ty-=e.deltaY*m;apply()}
 },{passive:false});
 
 // editing
