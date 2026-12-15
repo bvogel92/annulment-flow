@@ -181,7 +181,8 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 const vp=document.getElementById('vp'),board=document.getElementById('board'),svg=document.getElementById('wires');
 let tx=0,ty=0,sc=.5;
-const apply=()=>{board.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`};
+const clamp=(v,view,size)=>{const M=Math.min(220,view*.3),c=(view-size)/2;return Math.min(Math.max(v,Math.min(view-size-M,c)),Math.max(M,c))};
+const apply=()=>{tx=clamp(tx,vp.clientWidth,3500*sc);ty=clamp(ty,vp.clientHeight,2000*sc);board.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`};
 
 board.insertAdjacentHTML('afterbegin',FR.map(f=>`<div class="fr" style="left:${f.x}px;top:${f.y}px;width:${f.w}px;height:${f.h}px;background:var(${f.c})"><h2><span>${f.n}</span>${f.t}<i class="fi">${ic(f.n,30)}</i></h2><p>${f.s}</p></div>`).join(''));
 
