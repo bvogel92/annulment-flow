@@ -52,6 +52,7 @@ svg#wires{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 .n.sel{outline:3px solid var(--start);outline-offset:3px}
 .n [contenteditable=true]{cursor:text;outline:2px dashed var(--mute);outline-offset:2px;user-select:text;-webkit-user-select:text}
 .n .x{position:absolute;top:4px;right:4px;min-height:28px;width:28px;padding:0;border:0;background:transparent;font-size:18px;color:var(--mute)}
+a.ref{color:var(--start);font-weight:800;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .fl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .fl a,#drawer a{display:inline-flex;align-items:center;gap:6px;font:700 13px/1.2 Figtree,sans-serif;color:var(--start);background:var(--card);border:1.5px solid var(--start);border-radius:999px;padding:6px 10px;text-decoration:none;cursor:pointer}
 .fl a:hover,#drawer a:hover{background:var(--path)}
@@ -129,7 +130,7 @@ const N=[
  {id:'r3',x:1520,y:1640,w:440,k:'note',g:'03 · Ambiguous “Conversion?” branches',b:'Made explicit: Pauline review requires baptism of a party to a marriage originally contracted by two unbaptized persons. Interrogations and departure also matter. [1]',r:'.7deg'},
  {id:'r4',x:2000,y:1640,w:440,k:'note',g:'04 · “Cause of divorce” / no cooperation',b:'Referred for a nuanced assessment of responsibility and evidence. The 2001 norms distinguish degree of culpability and provide for an absent or uncooperative party. [3]',r:'-.5deg'},
  {id:'r5',x:2480,y:1640,w:440,k:'note',g:'05 · “No dissolution possible”',b:'Recast as a referral. Missing evidence does not itself settle every possible route. The timing of Pauline dissolution is distinguished from a papal grant. [1, 3]',r:'.4deg'},
- {id:'r6',x:2960,y:1640,w:440,k:'q',g:'Primary references',b:'[1] Code of Canon Law: cann. 1085–1086; 1108–1127; 1141–1147.<br>[2] Benedict XVI, <i>Omnium in mentem</i> (2009), arts. 3–5.<br>[3] Norms for dissolution in favor of the faith (2001), arts. 1–5, 12, 15–16.<br><br>Originals: Marriage Case – FlowChart (Newton 2009); Pauline_Petrine_Neither.pdf. Redesign and source review: 15 November 2026.'}
+ {id:'r6',x:2960,y:1640,w:440,k:'q',g:'Primary references',b:'[1] <a class="ref" href="https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html" target="_blank" rel="noopener">Code of Canon Law</a>: cann. 1085–1086; 1108–1127; 1141–1147.<br>[2] Benedict XVI, <a class="ref" href="https://www.vatican.va/content/benedict-xvi/en/apost_letters/documents/hf_ben-xvi_apl_20091026_codex-iuris-canonici.html" target="_blank" rel="noopener"><i>Omnium in mentem</i></a> (2009), arts. 3–5.<br>[3] <a class="ref" href="https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20010430_favor-fidei_en.html" target="_blank" rel="noopener">Norms for dissolution in favor of the faith</a> (2001), arts. 1–5, 12, 15–16.<br><br>Originals: Marriage Case – FlowChart (Newton 2009); Pauline_Petrine_Neither.pdf. Redesign and source review: 15 November 2026.'}
 ];
 const E=[
  ['a0','a0n','No'],['a0','a1','Yes'],['a1','a2','Yes'],['a1','b0','No → sheet B'],['a2','a2n','No / uncertain'],['a2','a3','Yes'],
@@ -152,6 +153,12 @@ const FORMS={
 };
 const LINKS={a0:['bds'],a0n:['ma'],a3a:['fcb'],a3b:['fcb'],aN:['lig'],b0y:['lig'],bG1:['lig'],b1r:['fcb'],b2r:['fcb'],b3r:['fcb','fof'],b4:['ocia'],b4r:['pp','fof'],bG2:['fcb'],
  cA:['ocia','bap'],cAo:['pp'],cBo:['fof'],cI:['ma']};
+const REF={
+ '1':{u:'https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib4-cann998-1165_en.html',t:'Code of Canon Law, Book IV (marriage canons)'},
+ '2':{u:'https://www.vatican.va/content/benedict-xvi/en/apost_letters/documents/hf_ben-xvi_apl_20091026_codex-iuris-canonici.html',t:'Benedict XVI, Omnium in mentem (2009)'},
+ '3':{u:'https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20010430_favor-fidei_en.html',t:'Norms for the dissolution of the marriage bond in favor of the faith (2001)'}
+};
+const refs=s=>s.replace(/\[(\d(?:,\s*\d)*)\]/g,(m,g)=>'['+g.split(',').map(x=>x.trim()).map(k=>REF[k]?`<a class="ref" href="${REF[k].u}" target="_blank" rel="noopener" title="${REF[k].t}">${k}</a>`:k).join(', ')+']');
 const IP={
  doc:'<path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5"/><path d="M8.5 13h7M8.5 16.5h5"/>',
  start:'<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>',
@@ -185,7 +192,7 @@ function mk(n,custom){
   const p=S.pos[n.id]||n;
   d.style.left=p.x+'px';d.style.top=p.y+'px';d.style.width=n.w+'px';
   if(n.r)d.style.setProperty('--r',n.r);
-  d.innerHTML=(n.g?`<div class="tag">${ic(n.k)}<span class="tx">${n.g}</span></div>`:'')+(n.t?`<div class="t">${n.t}</div>`:'')+(n.b!=null?`<div class="b">${n.b}</div>`:'')+(LINKS[n.id]?`<div class="fl">${LINKS[n.id].map(k=>`<a href="${FORMS[k].u}" target="_blank" rel="noopener">${ic('doc',15)}${FORMS[k].t}</a>`).join('')}</div>`:'')+(custom?'<button class="x" aria-label="Delete sticky">×</button>':'');
+  d.innerHTML=(n.g?`<div class="tag">${ic(n.k)}<span class="tx">${n.g}</span></div>`:'')+(n.t?`<div class="t">${n.t}</div>`:'')+(n.b!=null?`<div class="b">${n.id==='r6'?n.b:refs(n.b)}</div>`:'')+(LINKS[n.id]?`<div class="fl">${LINKS[n.id].map(k=>`<a href="${FORMS[k].u}" target="_blank" rel="noopener">${ic('doc',15)}${FORMS[k].t}</a>`).join('')}</div>`:'')+(custom?'<button class="x" aria-label="Delete sticky">×</button>':'');
   const tg=S.txt[n.id];
   if(tg)for(const k in tg){const el=d.querySelector('.'+k);if(el){el.textContent=tg[k];el.style.whiteSpace='pre-wrap'}}
   if(custom){const b=d.querySelector('.b');b.textContent=n.text||'';b.style.whiteSpace='pre-wrap'}
