@@ -4,6 +4,6 @@ An interactive whiteboard of the marriage case screening flowchart: which marria
 
 Preliminary routing only. The tribunal determines the appropriate process.
 
-Cards can be dragged and edited, and sticky notes added; changes are kept only in the viewer's own browser.
+Each step links to its form in Google Drive. Cards can be dragged (Reset layout puts them back), and a switch toggles light and dark mode.
 
 Adapted from Marriage Case – FlowChart (Newton 2009) and Pauline_Petrine_Neither.pdf.

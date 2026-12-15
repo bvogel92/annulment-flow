@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Annulment flow whiteboard</title>
-<meta name="description" content="An interactive whiteboard of a marriage case screening flowchart, with three linked sheets: which marriage process applies, cases where neither party was Catholic, and Pauline privilege versus favor of the faith, plus review notes. Cards and sticky notes can be dragged, edited and added on a pannable, zoomable dotted board. Like a FigJam or Miro flowchart board.">
+<meta name="description" content="An interactive whiteboard of a marriage case screening flowchart, with three linked sheets: which marriage process applies, cases where neither party was Catholic, and Pauline privilege versus favor of the faith, plus review notes. Each step links to its form, cards can be dragged on a pannable, zoomable dotted board, and a switch toggles light and dark mode. Like a FigJam or Miro flowchart board.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Kalam:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -27,7 +27,7 @@ header p{margin:2px 0 0;color:var(--mute);font-size:13px}
 .tools{display:flex;flex-wrap:wrap;gap:6px}
 button{font:600 14px Figtree,sans-serif;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--dot);background:var(--card);color:var(--ink);cursor:pointer}
 button:hover{border-color:var(--mute)}button:focus-visible{outline:3px solid var(--start);outline-offset:1px}
-button.pri{background:var(--note);border-color:#d8c44a;color:#2b2610}
+button.tg{display:inline-flex;align-items:center;gap:6px}
 #vp{flex:1;position:relative;overflow:hidden;touch-action:none;cursor:grab;background-color:var(--bg);background-image:radial-gradient(var(--dot) 1.3px,transparent 1.4px);background-size:24px 24px}
 #vp.pan{cursor:grabbing}
 #board{position:absolute;left:0;top:0;transform-origin:0 0;width:3500px;height:2000px}
@@ -50,8 +50,6 @@ svg#wires{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 .n.path{background:var(--path);border-color:var(--start)}
 .n.key{background:transparent;border:0;box-shadow:none;color:var(--mute);padding:4px 0}
 .n.sel{outline:3px solid var(--start);outline-offset:3px}
-.n [contenteditable=true]{cursor:text;outline:2px dashed var(--mute);outline-offset:2px;user-select:text;-webkit-user-select:text}
-.n .x{position:absolute;top:4px;right:4px;min-height:28px;width:28px;padding:0;border:0;background:transparent;font-size:18px;color:var(--mute)}
 a.ref{color:var(--start);font-weight:800;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .fl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .fl a,#drawer a{display:inline-flex;align-items:center;gap:6px;font:700 13px/1.2 Figtree,sans-serif;color:var(--start);background:var(--card);border:1.5px solid var(--start);border-radius:999px;padding:6px 10px;text-decoration:none;cursor:pointer}
@@ -75,11 +73,11 @@ a.ref{color:var(--start);font-weight:800;text-decoration:underline;text-underlin
     <button id="zi" aria-label="Zoom in">+</button>
     <button id="fit">Fit</button>
     <button id="forms" aria-expanded="false" aria-controls="drawer">Forms</button>
-    <button id="add" class="pri">Add sticky</button>
-    <button id="reset">Reset board</button>
+    <button id="reset">Reset layout</button>
+    <button id="theme" class="tg"></button>
   </div>
 </header>
-<div id="vp"><div id="board"><svg id="wires"></svg></div><aside id="drawer" hidden><h3>Annulment forms</h3><p>Opens in Google Drive. Each form is also linked on the step where it applies.</p><ul id="flist"></ul></aside><div class="hint" id="hint">Drag or scroll to pan · pinch or Ctrl+scroll to zoom · drag cards to move · double-click a card to edit</div></div>
+<div id="vp"><div id="board"><svg id="wires"></svg></div><aside id="drawer" hidden><h3>Annulment forms</h3><p>Opens in Google Drive. Each form is also linked on the step where it applies.</p><ul id="flist"></ul></aside><div class="hint" id="hint">Drag or scroll to pan · pinch or Ctrl+scroll to zoom · drag cards to move</div></div>
 
 <script>
 {
@@ -160,6 +158,8 @@ const REF={
 };
 const refs=s=>s.replace(/\[(\d(?:,\s*\d)*)\]/g,(m,g)=>'['+g.split(',').map(x=>x.trim()).map(k=>REF[k]?`<a class="ref" href="${REF[k].u}" target="_blank" rel="noopener" title="${REF[k].t}">${k}</a>`:k).join(', ')+']');
 const IP={
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>',
+ moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
  doc:'<path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5"/><path d="M8.5 13h7M8.5 16.5h5"/>',
  start:'<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>',
  q:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.6 2.4c-.8.3-1.1 1-1.1 1.8v.4"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>',
@@ -174,8 +174,9 @@ const IP={
  R:'<path d="M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0 0 4h14"/><path d="M8 7h8M8 11h6"/>'
 };
 const ic=(k,s)=>`<svg class="ic" width="${s||16}" height="${s||16}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IP[k]||''}</svg>`;
-const KEY='annul-wb-v1';
-let S={pos:{},txt:{},extra:[]};
+const KEY='annul-wb-v2';
+try{localStorage.removeItem('annul-wb-v1')}catch(e){}
+let S={pos:{}};
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v)S=Object.assign(S,v)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
@@ -187,20 +188,16 @@ const apply=()=>{tx=clamp(tx,vp.clientWidth,3500*sc);ty=clamp(ty,vp.clientHeight
 board.insertAdjacentHTML('afterbegin',FR.map(f=>`<div class="fr" style="left:${f.x}px;top:${f.y}px;width:${f.w}px;height:${f.h}px;background:var(${f.c})"><h2><span>${f.n}</span>${f.t}<i class="fi">${ic(f.n,30)}</i></h2><p>${f.s}</p></div>`).join(''));
 
 const els={};
-function mk(n,custom){
+function mk(n){
   const d=document.createElement('div');
   d.className='n '+n.k;d.dataset.id=n.id;
   const p=S.pos[n.id]||n;
   d.style.left=p.x+'px';d.style.top=p.y+'px';d.style.width=n.w+'px';
   if(n.r)d.style.setProperty('--r',n.r);
-  d.innerHTML=(n.g?`<div class="tag">${ic(n.k)}<span class="tx">${n.g}</span></div>`:'')+(n.t?`<div class="t">${n.t}</div>`:'')+(n.b!=null?`<div class="b">${n.id==='r6'?n.b:refs(n.b)}</div>`:'')+(LINKS[n.id]?`<div class="fl">${LINKS[n.id].map(k=>`<a href="${FORMS[k].u}" target="_blank" rel="noopener">${ic('doc',15)}${FORMS[k].t}</a>`).join('')}</div>`:'')+(custom?'<button class="x" aria-label="Delete sticky">×</button>':'');
-  const tg=S.txt[n.id];
-  if(tg)for(const k in tg){const el=d.querySelector('.'+k);if(el){el.textContent=tg[k];el.style.whiteSpace='pre-wrap'}}
-  if(custom){const b=d.querySelector('.b');b.textContent=n.text||'';b.style.whiteSpace='pre-wrap'}
+  d.innerHTML=(n.g?`<div class="tag">${ic(n.k)}<span class="tx">${n.g}</span></div>`:'')+(n.t?`<div class="t">${n.t}</div>`:'')+(n.b!=null?`<div class="b">${n.id==='r6'?n.b:refs(n.b)}</div>`:'')+(LINKS[n.id]?`<div class="fl">${LINKS[n.id].map(k=>`<a href="${FORMS[k].u}" target="_blank" rel="noopener">${ic('doc',15)}${FORMS[k].t}</a>`).join('')}</div>`:'');
   board.appendChild(d);els[n.id]=d;return d;
 }
 N.forEach(n=>mk(n));
-S.extra.forEach(x=>mk({id:x.id,x:x.x,y:x.y,w:260,k:'note',b:'',text:x.text,r:'.5deg'},true));
 
 const lbls={};
 function draw(){
@@ -239,7 +236,7 @@ function zoomAt(f,cx,cy){
 const pts=new Map();let drag=null,pan=null,pinch=null,sel=null;
 const local=e=>{const r=vp.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 vp.addEventListener('pointerdown',e=>{
-  if(e.target.closest('[contenteditable=true]')||e.target.closest('.x')||e.target.closest('a')||e.target.closest('#drawer'))return;
+  if(e.target.closest('a')||e.target.closest('#drawer'))return;
   pts.set(e.pointerId,local(e));
   if(pts.size===2){drag=null;pan=null;const [p,q]=[...pts.values()];pinch={d:Math.hypot(p[0]-q[0],p[1]-q[1])};return}
   const n=e.target.closest('.n');
@@ -258,7 +255,7 @@ vp.addEventListener('pointermove',e=>{
 const up=e=>{
   pts.delete(e.pointerId);
   if(pts.size<2)pinch=null;
-  if(drag&&drag.moved){const id=drag.n.dataset.id,x=drag.n.offsetLeft,y=drag.n.offsetTop;const ex=S.extra.find(s=>s.id===id);if(ex){ex.x=x;ex.y=y}else S.pos[id]={x,y};save()}
+  if(drag&&drag.moved){S.pos[drag.n.dataset.id]={x:drag.n.offsetLeft,y:drag.n.offsetTop};save()}
   drag=null;pan=null;vp.classList.remove('pan');
 };
 vp.addEventListener('pointerup',up);vp.addEventListener('pointercancel',up);
@@ -267,42 +264,20 @@ vp.addEventListener('wheel',e=>{e.preventDefault();const [x,y]=local(e);
   else{const m=e.deltaMode===1?16:e.deltaMode===2?vp.clientHeight:1;tx-=e.deltaX*m;ty-=e.deltaY*m;apply()}
 },{passive:false});
 
-// editing
-board.addEventListener('dblclick',e=>{
-  const n=e.target.closest('.n');if(!n)return;
-  const f=e.target.closest('.t,.b,.tx')||(e.target.closest('.tag')&&n.querySelector('.tx'))||n.querySelector('.b,.t');if(!f)return;
-  f.contentEditable='true';f.focus();
-  f.addEventListener('blur',()=>{
-    f.contentEditable='false';f.style.whiteSpace='pre-wrap';
-    const id=n.dataset.id,txt=f.innerText;const ex=S.extra.find(s=>s.id===id);
-    if(ex)ex.text=txt;else{const k=f.classList.contains('t')?'t':f.classList.contains('b')?'b':'tx';(S.txt[id]=S.txt[id]||{})[k]=txt}
-    save();draw();
-  },{once:true});
-});
-board.addEventListener('click',e=>{
-  const x=e.target.closest('.x');if(!x)return;
-  const n=x.closest('.n'),id=n.dataset.id;
-  S.extra=S.extra.filter(s=>s.id!==id);n.remove();delete els[id];save();
-});
-document.addEventListener('keydown',e=>{
-  if(e.target.isContentEditable)return;
-  if((e.key==='Delete'||e.key==='Backspace')&&sel&&S.extra.some(s=>s.id===sel.dataset.id)){sel.querySelector('.x').click();sel=null}
-});
-
-document.getElementById('add').onclick=()=>{
-  const r=vp.getBoundingClientRect();
-  const id='s'+Date.now(),x=Math.round((r.width/2-tx)/sc-130),y=Math.round((r.height/2-ty)/sc-60);
-  const s={id,x,y,text:'New note'};S.extra.push(s);save();
-  const d=mk({id,x,y,w:260,k:'note',b:'',text:s.text,r:'.5deg'},true);
-  d.querySelector('.b').dispatchEvent(new MouseEvent('dblclick',{bubbles:true}));
-};
-document.getElementById('reset').onclick=function(){
-  if(this.dataset.c){S={pos:{},txt:{},extra:[]};save();location.reload();return}
-  this.dataset.c=1;this.textContent='Tap again to reset';setTimeout(()=>{delete this.dataset.c;this.textContent='Reset board'},3000);
+document.getElementById('reset').onclick=()=>{
+  S={pos:{}};save();
+  for(const n of N){const d=els[n.id];d.style.left=n.x+'px';d.style.top=n.y+'px'}
+  draw();fit();
 };
 document.getElementById('zi').onclick=()=>{const r=vp.getBoundingClientRect();zoomAt(1.25,r.width/2,r.height/2)};
 document.getElementById('zo').onclick=()=>{const r=vp.getBoundingClientRect();zoomAt(.8,r.width/2,r.height/2)};
 document.getElementById('fit').onclick=fit;
+const root=document.documentElement,tb=document.getElementById('theme'),mq=matchMedia('(prefers-color-scheme: dark)');
+try{const t=localStorage.getItem('annul-theme');if(t==='light'||t==='dark')root.dataset.theme=t}catch(e){}
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':mq.matches;
+const paintT=()=>{const d=isDark();tb.innerHTML=ic(d?'sun':'moon',17)+'<span>'+(d?'Light':'Dark')+'</span>';tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode')};
+tb.onclick=()=>{const t=isDark()?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('annul-theme',t)}catch(e){}paintT();draw()};
+mq.addEventListener?.('change',paintT);paintT();
 document.getElementById('flist').innerHTML=Object.values(FORMS).map(f=>`<li><a href="${f.u}" target="_blank" rel="noopener">${ic('doc',15)}${f.t}</a><span>${f.w}</span></li>`).join('');
 document.getElementById('forms').onclick=function(){const d=document.getElementById('drawer');d.hidden=!d.hidden;this.setAttribute('aria-expanded',String(!d.hidden))};
 setTimeout(()=>{const h=document.getElementById('hint');if(h)h.hidden=true},9000);
